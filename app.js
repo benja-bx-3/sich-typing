@@ -112,6 +112,8 @@ function draw() {
   const left = test.start === null ? test.seconds
     : Math.max(0, Math.ceil(test.seconds - (performance.now() - test.start) / 1000));
   show(h("h1", { id: "clock" }, left + " s"), h("p", {}, "Words typed: " + test.current), box);
+    const now = box.children[test.current];
+  box.scrollTop = now.offsetTop - now.offsetHeight - 8; // keep the current word on line 2
 }
 
 // A short burst of noise that sounds like a key click
