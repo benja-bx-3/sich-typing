@@ -96,8 +96,7 @@ const wordAt = (i) => test.words[i % test.words.length];
 
 function draw() {
   const box = h("div", { id: "words" });
-  const first = Math.max(0, test.current - 5);
-  for (let w = first; w < first + 30; w++) {
+    for (let w = 0; w < test.current + 60; w++) {
     const word = wordAt(w), input = test.typed[w] || "", span = h("span");
     const length = Math.max(word.length, input.length);
     for (let i = 0; i < length; i++) {
