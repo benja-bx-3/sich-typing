@@ -71,3 +71,9 @@ button { margin: 0 6px 6px 0; }
 table { border-collapse: collapse; width: 100%; }
 th, td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--faded); }
 .message { color: var(--wrong); }
+#words {
+  position: relative;
+  height: calc(8.16rem + 16px);  /* exactly three lines */
+  overflow: hidden;
+  align-content: flex-start;
+}
