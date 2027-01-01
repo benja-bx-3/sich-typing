@@ -257,7 +257,14 @@ async function start() {
   const nav = document.getElementById("nav");
   nav.replaceChildren();
   if (!session) return authPage(false);
-  me = await ask(db.from("profiles").select().eq("id", session.user.id).single());
+    const { data: profile, error } = await db.from("profiles").select().eq("id", session.user.id).single();
+  if (error) {
+    if (!error.message.includes("JWT")) return say(error.message);
+    await db.auth.signOut({ scope: "local" });
+    authPage(false);
+    return say("Please sign in again.");
+  }
+  me = profile;
   nav.append(button("Sign out", async () => {
     if (test) clearInterval(test.timer);
     test = null;
