@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SICH Typing Competition</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Use the theme chosen last time, otherwise follow the computer's setting
+    let theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    try { theme = localStorage.getItem("theme") || theme; } catch {}
+    document.documentElement.dataset.theme = theme;
+    function switchTheme() {
+      theme = theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem("theme", theme); } catch {}
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="SICH, Student Innovation and Collaboration Hub">
+    <div class="actions">
+      <button type="button" onclick="switchTheme(); this.blur()">Light / Dark</button>
+      <nav id="nav"></nav>
+    </div>
+  </header>
+
+  <section class="intro">
+    <p>An official SICH program</p>
+    <h2>Typing Competition</h2>
+    <p>Same words. Same duration. Accuracy counts.</p>
+  </section>
+
+  <main id="app">Loading…</main>
+  <footer>Student Innovation and Collaboration Hub</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
