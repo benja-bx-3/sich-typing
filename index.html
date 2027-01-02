@@ -1,18 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SICH Typing Competition — Official Student Innovation and Collaboration Hub typing championship for Grades 1–12 and University students.">
+  <meta name="theme-color" content="#070a0d">
   <title>SICH Typing Competition</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("sich-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", saved === "dark" ? "#070a0d" : "#f5f8f9");
+        }
+      } catch (_) {}
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <img src="logo.png" alt="SICH logo" onerror="this.remove()">
-    <span>Student Innovation and Collaboration Hub</span>
-    <nav id="nav"></nav>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" id="brand-btn" aria-label="SICH Typing Competition home">
+        <span class="brand-logo-wrap">
+          <img src="logo-icon.png" alt="SICH logo" width="32" height="32" onerror="this.style.display='none'">
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">SICH Hub</span>
+          <span class="brand-sub">TYPING COMPETITION</span>
+        </span>
+      </button>
+
+      <nav class="header-nav" id="nav-links" aria-label="Primary navigation"></nav>
+
+      <div class="header-actions" id="nav-actions"></div>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden></div>
   </header>
-  <main id="app">Loading…</main>
+
+  <div class="ticker-bar" id="ticker-bar" hidden aria-hidden="true">
+    <div class="ticker-track">
+      <span>SICH TYPING COMPETITION</span><i class="ticker-dot"></i>
+      <span>STUDENT INNOVATION AND COLLABORATION HUB</span><i class="ticker-dot"></i>
+      <span>GRADES 1–12 &amp; UNIVERSITY</span><i class="ticker-dot"></i>
+      <span>LIVE WPM &amp; ACCURACY SCORING</span><i class="ticker-dot"></i>
+      <span>ONE OFFICIAL ATTEMPT</span><i class="ticker-dot"></i>
+      <span>SICH TYPING COMPETITION</span><i class="ticker-dot"></i>
+      <span>STUDENT INNOVATION AND COLLABORATION HUB</span><i class="ticker-dot"></i>
+      <span>GRADES 1–12 &amp; UNIVERSITY</span><i class="ticker-dot"></i>
+      <span>LIVE WPM &amp; ACCURACY SCORING</span><i class="ticker-dot"></i>
+      <span>ONE OFFICIAL ATTEMPT</span><i class="ticker-dot"></i>
+    </div>
+  </div>
+
+  <main id="app" class="app-main">
+    <div class="loading-state">
+      <div class="spinner" aria-hidden="true"></div>
+      <span>Loading SICH Typing Competition…</span>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <span class="footer-copy">Student Innovation and Collaboration Hub &middot; SICH Typing Competition</span>
+      <div class="footer-links" id="footer-links"></div>
+    </div>
+  </footer>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
   <script src="app.js"></script>
